@@ -94,7 +94,7 @@ nonisolated enum HostedProvider: String, CaseIterable, Codable, Sendable, Identi
         switch self {
         case .groq: "llama-3.3-70b-versatile"
         case .anthropic: "claude-opus-5"
-        case .openai: "gpt-5-mini"
+        case .openai: "gpt-6-luna"
         case .gemini: "gemini-2.5-flash"
         case .mistral: "mistral-small-latest"
         case .openrouter: "meta-llama/llama-3.3-70b-instruct"
