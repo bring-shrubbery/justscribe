@@ -31,9 +31,8 @@ struct OnboardingView: View {
     @State private var downloadProgress: Double = 0
     @State private var downloadError: String?
     @State private var selectedModel: UnifiedModelInfo?
-    @State private var microphoneGranted = false
-    @State private var accessibilityGranted = false
-    @State private var isRequestingPermissions = false
+    @State private var requestingMicrophone = false
+    @State private var requestedAccessibility = false
 
     private var downloadService: ModelDownloadService { ModelDownloadService.shared }
     private var permissionsService: PermissionsService { PermissionsService.shared }
@@ -246,157 +245,131 @@ struct OnboardingView: View {
 
     // MARK: - Permissions Step
 
+    private var microphoneGranted: Bool { permissionsService.microphoneStatus == .granted }
+    private var accessibilityGranted: Bool { permissionsService.accessibilityStatus == .granted }
+
     private var allRequiredPermissionsGranted: Bool {
         microphoneGranted && accessibilityGranted
     }
 
     private var permissionsStep: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        VStack(spacing: 16) {
+            Spacer(minLength: 0)
 
             Image(systemName: allRequiredPermissionsGranted ? "checkmark.shield.fill" : "lock.shield.fill")
-                .font(.system(size: 72))
+                .font(.system(size: 48))
                 .foregroundStyle(allRequiredPermissionsGranted ? .green : Color.accentColor)
 
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 Text(allRequiredPermissionsGranted ? "Permissions Ready" : "Permissions Required")
                     .font(.title2)
                     .fontWeight(.semibold)
 
                 Text(allRequiredPermissionsGranted
                     ? "You're ready to start transcribing."
-                    : "JustScribe needs Microphone and Accessibility access to transcribe and type into other apps.")
-                    .font(.body)
+                    : "Click Grant for each permission to continue.")
                     .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
             }
 
             VStack(spacing: 10) {
-                permissionStatusRow(title: "Microphone", granted: microphoneGranted)
-                permissionStatusRow(title: "Accessibility", granted: accessibilityGranted)
+                permissionRow("Microphone", detail: "Records your voice.", icon: "mic.fill",
+                              granted: microphoneGranted) {
+                    if permissionsService.microphoneStatus == .denied {
+                        permissionsService.openMicrophoneSettings()
+                    } else {
+                        requestingMicrophone = true
+                        Task { @MainActor in
+                            await permissionsService.ensureMicrophonePermissionRequested()
+                            refreshPermissionStatus()
+                            requestingMicrophone = false
+                        }
+                    }
+                }
+
+                permissionRow("Accessibility", detail: "Types your text into other apps.", icon: "keyboard",
+                              granted: accessibilityGranted) {
+                    if requestedAccessibility {
+                        permissionsService.openAccessibilitySettings()
+                    } else {
+                        requestedAccessibility = true
+                        permissionsService.requestAccessibilityPermission()
+                    }
+                }
             }
-            .padding(.horizontal, 60)
+            .disabled(requestingMicrophone)
 
-            Spacer()
+            Spacer(minLength: 0)
 
-            if allRequiredPermissionsGranted {
-                Button {
-                    withAnimation {
-                        currentStep = .complete
-                    }
-                } label: {
-                    Text("Continue")
-                        .frame(maxWidth: .infinity)
+            Button {
+                withAnimation { currentStep = .complete }
+            } label: {
+                Text("Continue")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(!allRequiredPermissionsGranted)
+
+            if !allRequiredPermissionsGranted {
+                Button("Skip for Now") {
+                    withAnimation { currentStep = .complete }
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .padding(.horizontal, 60)
-                .padding(.bottom, 32)
-            } else {
-                VStack(spacing: 12) {
-                    Button {
-                        requestRequiredPermissions()
-                    } label: {
-                        Text(isRequestingPermissions ? "Requesting..." : "Continue")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(isRequestingPermissions)
-
-                    if !microphoneGranted {
-                        Button {
-                            permissionsService.openMicrophoneSettings()
-                        } label: {
-                            Text("Open Microphone Settings")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                    }
-
-                    if !accessibilityGranted {
-                        Button {
-                            permissionsService.openAccessibilitySettings()
-                        } label: {
-                            Text("Open Accessibility Settings")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                    }
-
-                    Button {
-                        withAnimation {
-                            currentStep = .complete
-                        }
-                    } label: {
-                        Text("Skip for Now")
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 60)
-                .padding(.bottom, 32)
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .disabled(requestingMicrophone)
             }
         }
-        .onAppear {
+        .padding(.horizontal, 60)
+        .padding(.vertical, 24)
+        .onAppear { refreshPermissionStatus() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshPermissionStatus()
         }
     }
 
-    private func permissionStatusRow(title: String, granted: Bool) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: granted ? "checkmark.circle.fill" : "xmark.circle.fill")
-                .foregroundStyle(granted ? .green : .secondary)
-
-            Text(title)
-                .font(.subheadline)
-
+    private func permissionRow(_ title: String, detail: String, icon: String,
+                               granted: Bool, action: @escaping () -> Void) -> some View {
+        let row = HStack(spacing: 12) {
+            Image(systemName: icon)
+                .frame(width: 20)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).fontWeight(.medium)
+                Text(detail).font(.caption).foregroundStyle(.secondary)
+            }
             Spacer()
-
-            Text(granted ? "Granted" : "Required")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if granted {
+                Label("Granted", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            } else {
+                Text("Grant")
+                    .fontWeight(.semibold)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                    .background(Color.accentColor, in: Capsule())
+                    .foregroundStyle(.white)
+            }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Color(nsColor: .controlBackgroundColor))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(.vertical, 10)
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
+        .contentShape(Rectangle())
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.quaternary))
+
+        return Group {
+            if granted {
+                row.accessibilityElement(children: .combine)
+            } else {
+                Button(action: action) { row }
+                    .buttonStyle(.plain)
+            }
+        }
+        .accessibilityLabel(granted ? "\(title) granted" : "Grant \(title)")
+        .accessibilityHint(detail)
     }
 
     private func refreshPermissionStatus() {
         permissionsService.checkMicrophonePermission()
-        microphoneGranted = permissionsService.microphoneStatus == .granted
-
         permissionsService.checkAccessibilityPermission()
-        accessibilityGranted = permissionsService.accessibilityStatus == .granted
-    }
-
-    private func requestRequiredPermissions() {
-        Task { @MainActor in
-            guard !isRequestingPermissions else { return }
-            isRequestingPermissions = true
-            defer { isRequestingPermissions = false }
-
-            NSApp.activate(ignoringOtherApps: true)
-
-            if !microphoneGranted {
-                microphoneGranted = await permissionsService.requestMicrophonePermission()
-            }
-
-            if !accessibilityGranted {
-                permissionsService.requestAccessibilityPermission()
-                permissionsService.checkAccessibilityPermission()
-                accessibilityGranted = permissionsService.accessibilityStatus == .granted
-            }
-
-            if allRequiredPermissionsGranted {
-                try? await Task.sleep(for: .milliseconds(500))
-                withAnimation {
-                    currentStep = .complete
-                }
-            }
-        }
     }
 
     // MARK: - Complete Step
