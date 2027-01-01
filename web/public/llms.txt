@@ -39,6 +39,7 @@ JustScribe is a free, open-source (GPL-3.0) app by Quassum for macOS 26.2 and la
 - [Dictate into Cursor, VS Code and Claude Code](https://justscribe.quassum.com/articles/dictate-into-cursor-vs-code-and-claude-code): built-in voice modes and system-wide dictation
 - [Parakeet vs Whisper](https://justscribe.quassum.com/articles/parakeet-vs-whisper): the two on-device speech models compared
 - [The Fn key on a Mac](https://justscribe.quassum.com/articles/mac-fn-key): what it does and how to use it for dictation
+- [All guides](https://justscribe.quassum.com/guides) and [all articles](https://justscribe.quassum.com/articles): the lists of the pages above
 - [Changelog](https://justscribe.quassum.com/changelog)
 - [Support](https://justscribe.quassum.com/support)
 - [Privacy policy](https://justscribe.quassum.com/privacy) and [terms](https://justscribe.quassum.com/terms)

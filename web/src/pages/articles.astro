@@ -1,0 +1,12 @@
+---
+import SectionIndex from '../components/SectionIndex.astro';
+---
+<SectionIndex
+  href="/articles"
+  name="Articles"
+  title="Articles on Mac Dictation Apps and Speech Models"
+  description="Explainers on voice dictation for Mac: Wispr Flow and Superwhisper pricing, privacy and offline use, Parakeet vs Whisper, and dictating into code editors."
+  heading="Articles on dictation apps and speech models"
+  intro="Explainers about speech-to-text on a Mac and the apps that do it, each with its sources and the date they were checked."
+  pages={import.meta.glob('./articles/*.md', { eager: true })}
+/>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+/** The index page of a section (/guides, /articles): every page of it, newest first. */
+interface Props {
+  /** Where the index is served, e.g. `/guides`. */
+  href: string;
+  /** The breadcrumb name, e.g. `Guides`. */
+  name: string;
+  title: string;
+  description: string;
+  heading: string;
+  /** One or two sentences under the heading. */
+  intro: string;
+  /** `import.meta.glob` of the section's Markdown files, eager. */
+  pages: Record<string, { frontmatter: { heading: string; description: string; updated: string } }>;
+}
+const { href, name, title, description, heading, intro, pages } = Astro.props;
+const site = 'https://justscribe.quassum.com';
+const url = `${site}${href}`;
+const entries = Object.entries(pages)
+  .map(([file, page]) => ({
+    href: `${href}/${file.split('/').pop()?.replace(/\.md$/, '')}`,
+    ...page.frontmatter,
+  }))
+  .sort((a, b) => b.updated.localeCompare(a.updated) || a.heading.localeCompare(b.heading));
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': `${site}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: entries.map((entry, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: entry.heading,
+          url: `${site}${entry.href}`,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'JustScribe', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name, item: url },
+      ],
+    },
+  ],
+};
+---
+<Base title={title} description={description} structuredData={structuredData}>
+  <main>
+    <Header />
+    <article class="prose">
+      <h1>{heading}</h1>
+      <p class="updated">{intro}</p>
+      <ul class="links described">
+        {entries.map((entry) => (
+          <li>
+            <a href={entry.href}>{entry.heading}</a>
+            <p>{entry.description}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </main>
+  <Footer />
+</Base>

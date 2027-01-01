@@ -208,6 +208,8 @@ td.num { font-family: var(--font-mono); font-size: 14px; }
 /* Lists of links to the other pages */
 .links { list-style: none; padding: 0; }
 .links li { margin-bottom: 6px; }
+.links.described li { margin-bottom: 16px; }
+.links.described p { color: var(--text-muted); margin: 2px 0 0; }
 
 /* Changelog */
 .release { padding: 22px 0; border-top: 1px solid var(--line-soft); }

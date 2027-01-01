@@ -1,0 +1,12 @@
+---
+import SectionIndex from '../components/SectionIndex.astro';
+---
+<SectionIndex
+  href="/guides"
+  name="Guides"
+  title="Mac Dictation Guides: Speech to Text with JustScribe"
+  description="Guides to dictating on a Mac with JustScribe: offline speech to text, automatic grammar correction, and transcribing audio and video files."
+  heading="Guides to dictation on a Mac"
+  intro="How to do each thing JustScribe does, step by step."
+  pages={import.meta.glob('./guides/*.md', { eager: true })}
+/>
