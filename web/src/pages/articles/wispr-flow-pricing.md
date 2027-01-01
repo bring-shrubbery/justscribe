@@ -4,6 +4,7 @@ title: "Wispr Flow Pricing: Free Limit, Pro and How to Cancel"
 description: "Wispr Flow's plans as of October 2026: the free plan's 2,000-word weekly limit, what Pro, Growth and Enterprise cost and add, student pricing, how to cancel."
 heading: "Wispr Flow pricing: what is free, what Pro costs, and how to cancel"
 updated: "2026-10-13"
+published: "2026-10-13"
 faq:
   - q: "How many words does Wispr Flow give you for free?"
     a: "2,000 dictated words a week on a Mac or PC and 1,000 a week on a phone, as of October 2026. The count covers dictation only, and unused words do not carry over."

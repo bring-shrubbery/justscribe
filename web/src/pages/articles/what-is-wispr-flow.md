@@ -4,6 +4,7 @@ title: "What Is Wispr Flow? How the Dictation App Works"
 description: "Wispr Flow is an AI dictation app: hold a key, speak, and edited text appears in any app. What it does, what it costs, where your voice goes and who makes it."
 heading: "What is Wispr Flow, and how does it work?"
 updated: "2026-10-13"
+published: "2026-10-13"
 faq:
   - q: "Is Wispr Flow free?"
     a: "There is a free plan with a weekly limit: 2,000 dictated words a week on Mac and Windows and 1,000 on a phone, as of October 2026. Flow Pro removes the limit for $15 a month, or $12 a month paid yearly."

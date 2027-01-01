@@ -4,6 +4,7 @@ title: "Wispr Flow Not Working on Mac? A Fix-It Checklist"
 description: "Wispr Flow stopped working on your Mac? The causes by symptom: the Fn key, Accessibility after an update, Secure Keyboard Entry, the microphone, the network."
 heading: "Wispr Flow not working on a Mac: a checklist by symptom"
 updated: "2026-10-13"
+published: "2026-10-13"
 faq:
   - q: "Why did Wispr Flow stop working after a macOS update?"
     a: "macOS updates can reset the Accessibility and Microphone permissions. Open System Settings, Privacy & Security, switch Wispr Flow off and on again under Microphone, make sure it is on under Accessibility, and restart Flow. Wispr's help centre recommends re-verifying both after any system or app update."

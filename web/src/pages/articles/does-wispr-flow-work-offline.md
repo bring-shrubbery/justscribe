@@ -4,6 +4,7 @@ title: "Does Wispr Flow Work Offline? No, and Here Is Why"
 description: "Wispr Flow needs the internet for every dictation: transcription runs on Wispr's servers. What happens when the connection drops, and what works offline."
 heading: "Does Wispr Flow work offline?"
 updated: "2026-10-13"
+published: "2026-10-13"
 faq:
   - q: "Can I use Wispr Flow on a plane?"
     a: "Only with in-flight Wi-Fi. Without a connection Flow shows a no-internet notice and cannot transcribe, because the speech recognition runs on Wispr's servers rather than on your device."

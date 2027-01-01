@@ -4,6 +4,7 @@ title: "Dictate Into Cursor, VS Code and Claude Code on a Mac"
 description: "How to talk to coding agents instead of typing: the voice modes in Claude Code, Cursor and VS Code, their limits, and dictation that works in all three."
 heading: "How to dictate into Cursor, VS Code and Claude Code on a Mac"
 updated: "2026-10-17"
+published: "2026-10-14"
 faq:
   - q: "Does Claude Code have voice input?"
     a: "Yes. Run /voice in the CLI, then hold Space to speak, or switch to tap mode to toggle recording. It needs a Claude.ai sign-in and a local microphone, and the audio is transcribed on Anthropic's servers. The VS Code extension has the same feature."

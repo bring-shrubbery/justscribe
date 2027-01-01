@@ -4,6 +4,7 @@ title: "Is Wispr Flow Private? Where Your Audio and Text Go"
 description: "What Wispr Flow does with your voice: transcription on its servers, what is kept, who else processes it, the settings that matter, and how to delete your data."
 heading: "Is Wispr Flow private? Where your audio and text go"
 updated: "2026-10-13"
+published: "2026-10-13"
 faq:
   - q: "Does Wispr Flow record everything I say?"
     a: "It listens only while you hold the shortcut or a hands-free session is running. During that time the audio is streamed to Wispr's servers, because that is where transcription happens. Wispr says the audio is deleted as soon as it has been transcribed unless you turn on cloud storage of your dictations."

@@ -4,6 +4,7 @@ title: "Parakeet vs Whisper: Which Speech Model for Your Mac?"
 description: "NVIDIA's Parakeet and OpenAI's Whisper both run on an Apple silicon Mac. How they differ in speed, accuracy, languages, size and quirks, and which to pick."
 heading: "Parakeet vs Whisper: choosing a speech model for a Mac"
 updated: "2026-10-14"
+published: "2026-10-14"
 faq:
   - q: "Is Parakeet more accurate than Whisper?"
     a: "On English benchmarks, slightly. On the Open ASR Leaderboard, Parakeet TDT 0.6B v2 averages 6.05 percent word error rate and v3 6.34 percent; Whisper Large v3 is usually reported around 7.4 percent. Outside Parakeet's 25 European languages, Whisper is the only one of the two that works at all."

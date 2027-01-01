@@ -4,6 +4,7 @@ title: "Transcribe Audio and Video Files on a Mac, Free"
 description: "Turn a recording or a video into a transcript on your Mac with JustScribe: timestamps on every paragraph, optional speaker labels, nothing uploaded, no account."
 heading: "Transcribe audio and video files on a Mac"
 updated: "2026-10-03"
+published: "2026-10-03"
 faq:
   - q: "Can JustScribe transcribe a recording, not just dictation?"
     a: "Yes. Choose Transcribe File from the menu-bar icon, drop in an audio or video file, and you get a transcript with a timestamp on each paragraph. It runs on your Mac with the same models as dictation."

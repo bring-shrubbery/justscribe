@@ -4,6 +4,7 @@ title: "Wispr Flow vs Superwhisper: Which Dictation App Fits?"
 description: "Wispr Flow and Superwhisper compared on where transcription runs, price, platforms, AI editing, files and privacy, and when each is the better choice."
 heading: "Wispr Flow vs Superwhisper"
 updated: "2026-10-14"
+published: "2026-10-14"
 faq:
   - q: "Which is cheaper, Wispr Flow or Superwhisper?"
     a: "Superwhisper. Its free tier has unlimited dictation with local Whisper models, and Pro is $8.49 a month, $84.99 a year or $249.99 once for life. Wispr Flow's free plan stops at 2,000 words a week on desktop, and Pro is $15 a month or $144 a year, as of October 2026."

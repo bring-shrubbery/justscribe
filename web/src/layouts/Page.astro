@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Download from '../components/Download.astro';
 import { latestRelease } from '../lib/release';
 import { servedPath } from '../lib/url';
+import { sections } from '../lib/sections';
 
 /** The layout of every Markdown page: its frontmatter is the page's metadata. */
 interface Props {
@@ -17,15 +18,22 @@ interface Props {
     heading: string;
     /** ISO date the content was last checked, shown on the page and used in the sitemap. */
     updated: string;
+    /** ISO date the page first went up (articles and guides): the Article's datePublished. */
+    published?: string;
     /** Show the download control after the content (default true). */
     download?: boolean;
     /** Questions rendered as a section and as FAQPage structured data. */
     faq?: { q: string; a: string }[];
   };
 }
-const { title, description, heading, updated, download = true, faq = [] } = Astro.props.frontmatter;
+const { title, description, heading, updated, published, download = true, faq = [] } = Astro.props.frontmatter;
 const site = 'https://justscribe.quassum.com';
-const url = new URL(servedPath(Astro.url.pathname), Astro.site).href;
+const path = servedPath(Astro.url.pathname);
+const url = new URL(path, Astro.site).href;
+// Pages under /articles and /guides are articles: they get Article structured data and a
+// breadcrumb through their section's index page.
+const section = sections.find(({ href }) => path.startsWith(`${href}/`));
+const organization = { '@type': 'Organization', name: 'Quassum', url: 'https://www.quassum.com/' };
 const release = download ? await latestRelease(import.meta.env.GITHUB_TOKEN) : null;
 const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
@@ -34,22 +42,39 @@ const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-GB'
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': `${url}#page`,
-      url,
-      name: title,
-      description,
-      dateModified: updated,
-      isPartOf: { '@id': `${site}/#website` },
-      about: { '@id': `${site}/#app` },
-    },
+    section
+      ? {
+          '@type': 'Article',
+          '@id': `${url}#page`,
+          url,
+          mainEntityOfPage: url,
+          headline: heading,
+          description,
+          datePublished: published ?? updated,
+          dateModified: updated,
+          inLanguage: 'en',
+          image: `${site}/og.png`,
+          author: organization,
+          publisher: organization,
+          isPartOf: { '@id': `${site}/#website` },
+        }
+      : {
+          '@type': 'WebPage',
+          '@id': `${url}#page`,
+          url,
+          name: title,
+          description,
+          dateModified: updated,
+          isPartOf: { '@id': `${site}/#website` },
+          about: { '@id': `${site}/#app` },
+        },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'JustScribe', item: `${site}/` },
-        { '@type': 'ListItem', position: 2, name: heading, item: url },
-      ],
+        { name: 'JustScribe', item: `${site}/` },
+        ...(section ? [{ name: section.name, item: `${site}${section.href}` }] : []),
+        { name: heading, item: url },
+      ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
     },
     ...(faq.length > 0
       ? [{
@@ -65,10 +90,15 @@ const structuredData = {
   ],
 };
 ---
-<Base title={title} description={description} structuredData={structuredData}>
+<Base title={title} description={description} structuredData={structuredData} ogType={section ? 'article' : 'website'}>
   <main>
     <Header />
     <article class="prose">
+      {section && (
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">JustScribe</a> <span aria-hidden="true">›</span> <a href={section.href}>{section.name}</a>
+        </nav>
+      )}
       <h1>{heading}</h1>
       <p class="updated">Updated <time datetime={updated}>{updatedLabel}</time></p>
       <slot />

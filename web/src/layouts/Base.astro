@@ -9,8 +9,10 @@ interface Props {
   structuredData?: unknown;
   /** Keep the page out of search results (the 404 page). */
   noindex?: boolean;
+  /** Open Graph type: `article` for the articles and guides, `website` for the rest. */
+  ogType?: 'website' | 'article';
 }
-const { title, description, structuredData, noindex = false } = Astro.props;
+const { title, description, structuredData, noindex = false, ogType = 'website' } = Astro.props;
 const canonical = new URL(servedPath(Astro.url.pathname), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---
@@ -28,7 +30,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="JustScribe" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

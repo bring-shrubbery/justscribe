@@ -4,6 +4,7 @@ title: "Does Superwhisper Work Offline? Yes, With Local Models"
 description: "Superwhisper transcribes on your Mac with local Whisper, Parakeet or Cohere models and needs no connection for that. What still needs the internet."
 heading: "Does Superwhisper work offline?"
 updated: "2026-10-17"
+published: "2026-10-14"
 faq:
   - q: "Does Superwhisper need an internet connection?"
     a: "Not for transcription with a local model. Superwhisper's documentation says local models work without an account or an internet connection. You need to be online to download a model the first time and to use any of its cloud voice or language models."

@@ -4,6 +4,7 @@ title: "Dictation with Grammar Correction on Mac"
 description: "Fix grammar in Mac dictation: on-device with Apple Intelligence or Llama, with your own Groq, Claude or OpenAI key, or through Claude Code or Codex."
 heading: "Dictation with automatic grammar correction"
 updated: "2026-10-17"
+published: "2026-10-02"
 faq:
   - q: "Does grammar correction send my text to a server?"
     a: "Not with the default options. Apple Intelligence and Llama 3.1 8B both run on your Mac. Only if you choose a hosted provider, or Claude Code or the Codex CLI, does the text of each dictation go to that provider; audio never leaves your Mac."

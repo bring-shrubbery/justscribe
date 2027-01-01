@@ -4,6 +4,7 @@ title: "Mac Fn Key: What It Does and How to Use It for Dictation"
 description: "What the Fn or Globe key does on a Mac, the setting behind a single press, every Fn shortcut, and how to give the key to a dictation app cleanly."
 heading: "The Fn (Globe) key on a Mac: what it does, and how to use it for dictation"
 updated: "2026-10-14"
+published: "2026-10-14"
 faq:
   - q: "Why does pressing Fn open the emoji picker, or switch my keyboard language?"
     a: "Because of the setting under System Settings → Keyboard called 'Press 🌐 key to' (or 'Press fn key to' on older keyboards). It can show Emoji & Symbols, change the input source, start Dictation, or do nothing. Set it to Do Nothing if you keep hitting it by accident or want the key for an app."

@@ -4,6 +4,7 @@ title: "Offline Speech to Text on Mac: Models and Setup"
 description: "Offline speech to text on a Mac with JustScribe: which on-device model to pick, Parakeet or Whisper, how big each is, and what happens to your audio."
 heading: "Offline speech to text on a Mac"
 updated: "2026-10-14"
+published: "2026-10-02"
 faq:
   - q: "Can a Mac do speech to text without the internet?"
     a: "Yes. Apple silicon Macs are fast enough to run modern speech recognition models locally. With JustScribe you download a model once, and after that dictation works with no connection at all."

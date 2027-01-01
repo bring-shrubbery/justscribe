@@ -4,6 +4,7 @@ title: "Wispr Flow vs Apple Dictation on a Mac: What Changes"
 description: "Apple Dictation is free and built in; Wispr Flow costs money and uses the cloud. What each does, and how they differ in editing, privacy and languages."
 heading: "Wispr Flow vs the dictation built into macOS"
 updated: "2026-10-14"
+published: "2026-10-14"
 faq:
   - q: "Is Wispr Flow better than Apple Dictation?"
     a: "It produces tidier text: filler words removed, self-corrections applied, punctuation and tone handled for you, and names spelled from a dictionary. Apple's Dictation writes down what you said, punctuates it in supported languages, and that is all. Whether tidier text is worth $15 a month and a round trip to Wispr's servers depends on how much you dictate and what."

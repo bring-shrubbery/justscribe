@@ -4,6 +4,7 @@ title: "Superwhisper Pricing: Free, Pro and Lifetime Explained"
 description: "Superwhisper's plans as of October 2026: the free tier, Pro at $8.49 a month, $84.99 a year or $249.99 for life, what Pro unlocks, when lifetime pays off."
 heading: "Superwhisper pricing: free, Pro and lifetime explained"
 updated: "2026-10-14"
+published: "2026-10-14"
 faq:
   - q: "Is Superwhisper free?"
     a: "There is a free tier with unlimited dictation using the local Whisper models, including Large v3, plus two modes, a vocabulary and text replacements. Cloud models, AI clean-up, more modes and file transcription need Pro."
