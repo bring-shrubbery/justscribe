@@ -56,16 +56,16 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://quassum.com/#organization',
+      '@id': 'https://www.quassum.com/#organization',
       name: 'Quassum',
-      url: 'https://quassum.com',
+      url: 'https://www.quassum.com/',
     },
     {
       '@type': 'WebSite',
       '@id': `${site}/#website`,
       url: `${site}/`,
       name: 'JustScribe',
-      publisher: { '@id': 'https://quassum.com/#organization' },
+      publisher: { '@id': 'https://www.quassum.com/#organization' },
     },
     {
       '@type': 'SoftwareApplication',
@@ -81,8 +81,8 @@ const structuredData = {
       license: 'https://www.gnu.org/licenses/gpl-3.0.html',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@id': 'https://quassum.com/#organization' },
-      publisher: { '@id': 'https://quassum.com/#organization' },
+      author: { '@id': 'https://www.quassum.com/#organization' },
+      publisher: { '@id': 'https://www.quassum.com/#organization' },
       sameAs: [repo],
       featureList: [
         'Dictate into any app with a global hold-to-record shortcut',
